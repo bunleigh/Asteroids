@@ -10,6 +10,7 @@ class Player(CircleShape):
         self.x = x
         self.y = y
         self.containers = containers
+        self.shoot_cooldown = 0
 
     # in the player class
     def triangle(self):
@@ -38,8 +39,12 @@ class Player(CircleShape):
         if keys[pygame.K_s]:
             self.move(dt * -1)
         if keys[pygame.K_SPACE]:
-            print("boom")
-            self.shoot()
+            if self.shoot_cooldown > 0:
+                pass
+            else:
+                print("boom")
+                self.shoot()
+        self.shoot_cooldown -= dt
 
     def move(self, dt):
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
@@ -49,3 +54,5 @@ class Player(CircleShape):
         bullet = Shot(self.position.x, self.position.y, SHOT_RADIUS)
         self.containers.add(bullet)
         bullet.velocity = pygame.Vector2(0, 1).rotate(self.rotation) * PLAYER_SHOOT_SPEED
+        self.shoot_cooldown = PLAYER_SHOOT_COOLDOWN
+
